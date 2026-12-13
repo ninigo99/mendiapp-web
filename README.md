@@ -1,6 +1,6 @@
 # Mendiapp (versión web de pruebas)
 
-Versión web de **Mendiapp**: rutas de montaña, el tiempo y el sol.
+Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes y pueblos, el tiempo y el sol.
 
 Ábrela en **https://ninigo99.github.io/mendiapp-web/** (en iPhone: Safari → Compartir →
 "Añadir a pantalla de inicio" para usarla como una app y sin conexión).
@@ -17,5 +17,13 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
   [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
   Las altitudes proceden de Copernicus DEM GLO-30: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
   2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- **Lugares del buscador** ([datos/lugares-ES-PV.json](datos/lugares-ES-PV.json)): cimas, collados, refugios y
+  pueblos, base de datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Mapa:** © OpenStreetMap · © OpenMapTiles · servido por OpenFreeMap.
+- **Satélite:** PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) ·
+  Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
+- **Relieve:** Terrain Tiles (Mapzen/Tilezen, en AWS), con
+  [estas fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- **Fotos:** Wikimedia Commons; cada foto muestra su autor y su licencia (solo CC0, dominio público, CC BY y CC BY-SA).
 - **Tiempo:** Open-Meteo.com (CC BY 4.0).
