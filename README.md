@@ -1,6 +1,6 @@
 # Mendiapp (versión web de pruebas)
 
-Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes y pueblos, el tiempo y el sol.
+Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes y pueblos con filtros, el tiempo, el sol y tu perfil con estadísticas (guardado solo en tu navegador).
 
 Ábrela en **https://ninigo99.github.io/mendiapp-web/** (en iPhone: Safari → Compartir →
 "Añadir a pantalla de inicio" para usarla como una app y sin conexión).
@@ -17,6 +17,10 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
   [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
   Las altitudes proceden de Copernicus DEM GLO-30: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
   2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- **Subidas sugeridas a las cimas** ([datos/subidas-ES-PV.json](datos/subidas-ES-PV.json)): calculadas uniendo
+  caminos de OpenStreetMap; base de datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible
+  bajo la [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (altitudes: Copernicus DEM GLO-30, como las rutas).
+  No son rutas señalizadas.
 - **Lugares del buscador** ([datos/lugares-ES-PV.json](datos/lugares-ES-PV.json)): cimas, collados, refugios y
   pueblos, base de datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
   [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
@@ -27,3 +31,4 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
   [estas fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - **Fotos:** Wikimedia Commons; cada foto muestra su autor y su licencia (solo CC0, dominio público, CC BY y CC BY-SA).
 - **Tiempo:** Open-Meteo.com (CC BY 4.0).
+- **Mapa del mundo del perfil:** Natural Earth (dominio público).
