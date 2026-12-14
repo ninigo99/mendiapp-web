@@ -1,6 +1,8 @@
 # Mendiapp (versión web de pruebas)
 
-Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes y pueblos con filtros, el tiempo, el sol y tu perfil con estadísticas (guardado solo en tu navegador).
+Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes, pueblos y refugios con
+filtros y orden, mapa del tiempo con 10 capas y partículas de viento, el sol y tu perfil con estadísticas
+(guardado solo en tu navegador). En el ordenador se ve con un panel a la izquierda y el mapa grande a la derecha.
 
 Ábrela en **https://ninigo99.github.io/mendiapp-web/** (en iPhone: Safari → Compartir →
 "Añadir a pantalla de inicio" para usarla como una app y sin conexión).
@@ -24,6 +26,10 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
 - **Lugares del buscador** ([datos/lugares-ES-PV.json](datos/lugares-ES-PV.json)): cimas, collados, refugios y
   pueblos, base de datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
   [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Refugios** ([datos/refugios-ES-PV.json](datos/refugios-ES-PV.json)): guardados, libres y abiertos, base de
+  datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (las altitudes que faltaban: Copernicus DEM GLO-30).
+  Los iconos de los refugios son propios de Mendiapp.
 - **Mapa:** © OpenStreetMap · © OpenMapTiles · servido por OpenFreeMap.
 - **Satélite:** PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) ·
   Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
