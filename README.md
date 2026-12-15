@@ -2,7 +2,7 @@
 
 Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes, pueblos y refugios con
 filtros y orden (también por valoración), fuentes, miradores, dólmenes y otros sitios en el camino, mapa del
-tiempo con 10 capas y partículas de viento, el sol, el cielo de noche (nota para ver estrellas, Luna, planetas,
+tiempo con 10 capas y partículas de viento, el sol (con la hora a la que llega y se va detrás de los montes), el cielo de noche (nota para ver estrellas, Luna, planetas,
 contaminación lumínica y sitios oscuros cerca), y tu perfil con estadísticas, rutas publicadas y
 valoraciones (guardado solo en tu navegador). En el ordenador se ve con un panel a la izquierda y el mapa grande a la derecha.
 
@@ -45,7 +45,7 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
 - **Mapa:** © OpenStreetMap · © OpenMapTiles · servido por OpenFreeMap.
 - **Satélite:** PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) ·
   Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
-- **Relieve:** Terrain Tiles (Mapzen/Tilezen, en AWS), con
+- **Relieve y montañas del panel del sol:** Terrain Tiles (Mapzen/Tilezen, en AWS), con
   [estas fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - **Fotos:** Wikimedia Commons; cada foto muestra su autor y su licencia (solo CC0, dominio público, CC BY y CC BY-SA).
 - **Tiempo** (también las nubes y la humedad de la noche): Open-Meteo.com (CC BY 4.0).
