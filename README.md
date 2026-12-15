@@ -2,7 +2,8 @@
 
 Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes, pueblos y refugios con
 filtros y orden (también por valoración), fuentes, miradores, dólmenes y otros sitios en el camino, mapa del
-tiempo con 10 capas y partículas de viento, el sol, y tu perfil con estadísticas, rutas publicadas y
+tiempo con 10 capas y partículas de viento, el sol, el cielo de noche (nota para ver estrellas, Luna, planetas,
+contaminación lumínica y sitios oscuros cerca), y tu perfil con estadísticas, rutas publicadas y
 valoraciones (guardado solo en tu navegador). En el ordenador se ve con un panel a la izquierda y el mapa grande a la derecha.
 
 Ábrela en **https://ninigo99.github.io/mendiapp-web/** (en iPhone: Safari → Compartir →
@@ -36,11 +37,18 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
   las rutas. Base de datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
   [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (altitudes que faltaban: Copernicus DEM GLO-30).
   Los iconos son propios de Mendiapp.
+- **Contaminación lumínica estimada** ([datos/cielo-ES-PV.json](datos/cielo-ES-PV.json)): cuadrícula de ~1 km
+  calculada por Mendiapp (ley de Walker) a partir de los habitantes de cada pueblo. Base de datos derivada de
+  OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/); poblaciones aproximadas del INE, Eustat e INSEE
+  donde faltaban. Es una estimación, no una medida.
 - **Mapa:** © OpenStreetMap · © OpenMapTiles · servido por OpenFreeMap.
 - **Satélite:** PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) ·
   Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
 - **Relieve:** Terrain Tiles (Mapzen/Tilezen, en AWS), con
   [estas fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - **Fotos:** Wikimedia Commons; cada foto muestra su autor y su licencia (solo CC0, dominio público, CC BY y CC BY-SA).
-- **Tiempo:** Open-Meteo.com (CC BY 4.0).
+- **Tiempo** (también las nubes y la humedad de la noche): Open-Meteo.com (CC BY 4.0).
+- **Luna, planetas y eclipses:** calculados con Astronomy Engine, de Don Cross (MIT); sol y crepúsculos con
+  SunCalc (BSD-2).
 - **Mapa del mundo del perfil:** Natural Earth (dominio público).

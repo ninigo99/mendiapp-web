@@ -3624,7 +3624,13 @@ Licencia: MIT
 ------------------------------------------------------------------------------
 @react-native/babel-plugin-codegen@0.88.2 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @noflow
+* @format
 
 ------------------------------------------------------------------------------
 @react-native/codegen@0.88.2 (MIT)
@@ -3639,7 +3645,13 @@ Licencia: MIT
 ------------------------------------------------------------------------------
 @react-native/debugger-frontend@0.88.2 (BSD-3-Clause)
 
-Licencia: BSD-3-Clause
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @flow strict-local
+* @format
 
 ------------------------------------------------------------------------------
 @react-native/debugger-shell@0.88.2 (MIT)
@@ -3659,27 +3671,57 @@ Licencia: MIT
 ------------------------------------------------------------------------------
 @react-native/js-polyfills@0.88.2 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @flow strict-local
+* @format
 
 ------------------------------------------------------------------------------
 @react-native/normalize-colors@0.88.1 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @format
+* @noflow
 
 ------------------------------------------------------------------------------
 @react-native/normalize-colors@0.88.2 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @format
+* @noflow
 
 ------------------------------------------------------------------------------
 @react-native/normalize-colors@0.74.89 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @format
+* @noflow
 
 ------------------------------------------------------------------------------
 @react-native/virtualized-lists@0.88.2 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @flow
+* @format
 
 ------------------------------------------------------------------------------
 @sinclair/typebox@0.27.12 (MIT)
@@ -4836,6 +4878,34 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
+astronomy-engine@2.1.19 (MIT)
+
+Astronomy library for JavaScript (browser and Node.js).
+https://github.com/cosinekitty/astronomy
+
+MIT License
+
+Copyright (c) 2019-2023 Don Cross <cosinekitty@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
 babel-plugin-polyfill-corejs2@0.4.17 (MIT)
 
 MIT License
@@ -4916,7 +4986,16 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------------------------------------------------------------------------------
 babel-plugin-react-compiler@1.0.0 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+* @lightSyntaxTransform
+* @noflow
+* @nolint
+* @preventMunge
+* @preserve-invariant-messages
 
 ------------------------------------------------------------------------------
 babel-plugin-react-native-web@0.21.4 (MIT)
@@ -7797,7 +7876,13 @@ Apache License
 ------------------------------------------------------------------------------
 fb-dotslash@0.5.8 ((MIT OR Apache-2.0))
 
-Licencia: (MIT OR Apache-2.0)
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is dual-licensed under either the MIT license found in the
+* LICENSE-MIT file in the root directory of this source tree or the Apache
+* License, Version 2.0 found in the LICENSE-APACHE file in the root directory
+* of this source tree. You may select, at your option, one of the
+* above-listed licenses.
 
 ------------------------------------------------------------------------------
 fb-watchman@2.0.4 (MIT)
@@ -7968,17 +8053,35 @@ SOFTWARE.
 ------------------------------------------------------------------------------
 flow-estree@0.327.0 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+*  strict
+* @format
 
 ------------------------------------------------------------------------------
 flow-estree@0.336.0 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+*  strict
+* @format
 
 ------------------------------------------------------------------------------
 flow-estree@0.340.0 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
+*
+*  strict
+* @format
 
 ------------------------------------------------------------------------------
 flow-parser@0.327.0 (MIT)
@@ -8202,7 +8305,10 @@ SOFTWARE.
 ------------------------------------------------------------------------------
 hermes-compiler@260318099.0.5 (MIT)
 
-Licencia: MIT
+* Copyright (c) Meta Platforms, Inc. and affiliates.
+*
+* This source code is licensed under the MIT license found in the
+* LICENSE file in the root directory of this source tree.
 
 ------------------------------------------------------------------------------
 hermes-estree@0.36.1 (MIT)
@@ -12430,7 +12536,10 @@ Licencia: MIT
 ------------------------------------------------------------------------------
 regjsgen@0.8.0 (MIT)
 
-Licencia: MIT
+!
+* regjsgen 0.8.0
+* Copyright 2014-2023 Benjamin Tan <https://ofcr.se/>
+* Available under the MIT license <https://github.com/bnjmnt4n/regjsgen/blob/main/LICENSE-MIT.txt>
 
 ------------------------------------------------------------------------------
 regjsparser@1.0.2 (BSD-2-Clause)
