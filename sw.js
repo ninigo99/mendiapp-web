@@ -68,8 +68,11 @@ self.addEventListener('fetch', (event) => {
 
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
+  // La página se guarda siempre con la misma clave: así no quedan guardadas las direcciones con códigos de
+  // un solo uso (al volver de Google o desde un enlace del correo). Las otras páginas (privacidad.html…), con la suya.
+  const key = request.mode === 'navigate' && !/\.html$/.test(new URL(request.url).pathname) ? './' : request;
   const network = fetch(request).then((response) => {
-    if (response.ok) cache.put(request, response.clone());
+    if (response.ok) cache.put(key, response.clone());
     return response;
   });
   network.catch(() => {});
@@ -80,8 +83,7 @@ async function networkFirst(request, cacheName) {
   } catch {
     // Sin conexión: se usa la copia guardada.
   }
-  // Para abrir la app vale la página principal guardada aunque la dirección sea otra (…/index.html).
-  const cached = (await cache.match(request)) || (request.mode === 'navigate' ? await cache.match('./') : undefined);
+  const cached = await cache.match(key);
   return cached || network;
 }
 
