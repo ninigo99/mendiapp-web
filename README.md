@@ -16,6 +16,10 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
 - **Código de Mendiapp:** todos los derechos reservados. No se concede ninguna licencia sobre él.
 - **Librerías de terceros** incluidas en la web: cada una con su licencia (MIT, BSD, Apache…),
   recogidas en [LICENCIAS-TERCEROS.txt](LICENCIAS-TERCEROS.txt).
+- **Datos de toda España, Andorra y el Pirineo francés por zonas** ([datos/v1/](datos/v1/), con su
+  [LICENCIA.txt](datos/v1/LICENCIA.txt)): rutas, subidas, refugios, sitios y lugares. Base de datos derivada de
+  [OpenStreetMap](https://www.openstreetmap.org/copyright) © colaboradores de OpenStreetMap, disponible bajo la
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Altitudes: Copernicus DEM GLO-30, como abajo.
 - **Rutas** ([datos/rutas-ES-PV.json](datos/rutas-ES-PV.json)): base de datos derivada de
   [OpenStreetMap](https://www.openstreetmap.org/copyright) © colaboradores de OpenStreetMap, disponible bajo la
   [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
