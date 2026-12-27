@@ -13,6 +13,19 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Mendiapp" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // El modo elegido en Configuración o, si no, el del móvil: antes de pintar nada, para que no haya un destello.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('mendiapp-tema');
+        } catch (e) {}
+        var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#111512';
+      })();
+    </script>
     <style id="expo-reset">
       html,
       body {
@@ -24,10 +37,8 @@
         overscroll-behavior: none;
         background: #f6f8f6;
       }
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: #111512;
-        }
+      html[data-theme='dark'] body {
+        background: #111512;
       }
       /* Botones de acercar y alejar del mapa, en el modo oscuro. */
       html[data-theme='dark'] .maplibregl-ctrl-group {
@@ -42,13 +53,11 @@
       #carga .oscuro {
         display: none;
       }
-      @media (prefers-color-scheme: dark) {
-        #carga .claro {
-          display: none;
-        }
-        #carga .oscuro {
-          display: block;
-        }
+      html[data-theme='dark'] #carga .claro {
+        display: none;
+      }
+      html[data-theme='dark'] #carga .oscuro {
+        display: block;
       }
       #root {
         display: flex;
@@ -62,6 +71,6 @@
     <noscript>Mendiapp necesita JavaScript.</noscript>
     <!-- Mientras carga la app, el logo. La app lo quita al empezar. -->
     <div id="root"><div id="carga"><!-- logo --><svg class="claro" viewBox="12 3 76 95" width="106" height="132"><clipPath id="v-claro"><circle cx="50" cy="41" r="28.98"/></clipPath><path d="M50 97C42 84 13 66 13 41A37 37 0 0 1 87 41C87 66 58 84 50 97Z" fill-rule="evenodd" fill="#1F6B3A"/><g clip-path="url(#v-claro)"><rect width="100" height="100" fill="#E3EFE6"/><circle cx="58.97" cy="27.89" r="6.56" fill="#F2A541"/><path d="M15.5 49.28L32.06 32.72L44.48 43.76L58.28 36.86L84.5 54.8V90H15.5Z" fill="#7DB592" stroke="#7DB592" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 69.98L41.72 49.97L53.45 58.94L66.56 47.9L84.5 63.08V100H15.5Z" fill="#2F8250" stroke="#2F8250" stroke-width="2" stroke-linejoin="round"/></g></svg><svg class="oscuro" viewBox="12 3 76 95" width="106" height="132"><clipPath id="v-oscuro"><circle cx="50" cy="41" r="28.98"/></clipPath><path d="M50 97C42 84 13 66 13 41A37 37 0 0 1 87 41C87 66 58 84 50 97Z" fill-rule="evenodd" fill="#E9F3EC"/><g clip-path="url(#v-oscuro)"><rect width="100" height="100" fill="#2C4434"/><circle cx="58.97" cy="27.89" r="6.56" fill="#F2A541"/><path d="M15.5 49.28L32.06 32.72L44.48 43.76L58.28 36.86L84.5 54.8V90H15.5Z" fill="#7DAE8E" stroke="#7DAE8E" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 69.98L41.72 49.97L53.45 58.94L66.56 47.9L84.5 63.08V100H15.5Z" fill="#4D7E5F" stroke="#4D7E5F" stroke-width="2" stroke-linejoin="round"/></g></svg><!-- /logo --></div></div>
-  <script src="/mendiapp-web/_expo/static/js/web/index-5771989415863fc9552d04e6e236c36b.js" defer></script>
+  <script src="/mendiapp-web/_expo/static/js/web/index-377f4c189ce1f2b447aec4e7946f4009.js" defer></script>
 </body>
 </html>
