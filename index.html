@@ -24,6 +24,15 @@
         overscroll-behavior: none;
         background: #eef2ee;
       }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111512;
+        }
+      }
+      /* Botones de acercar y alejar del mapa, en el modo oscuro. */
+      html[data-theme='dark'] .maplibregl-ctrl-group {
+        filter: invert(0.88);
+      }
       #root {
         display: flex;
         height: 100%;
@@ -35,6 +44,6 @@
   <body>
     <noscript>Mendiapp necesita JavaScript.</noscript>
     <div id="root"></div>
-  <script src="/mendiapp-web/_expo/static/js/web/index-510a4a9c83fed8f12dfe7a8796180c56.js" defer></script>
+  <script src="/mendiapp-web/_expo/static/js/web/index-4a35e32395a79218c268bf19b2a694e9.js" defer></script>
 </body>
 </html>
