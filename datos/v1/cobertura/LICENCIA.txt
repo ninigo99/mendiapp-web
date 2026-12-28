@@ -1,0 +1,12 @@
+Cobertura móvil estimada por Mendiapp (España, Andorra y el Pirineo francés).
+
+Es una estimación hecha con un cálculo propio, no los mapas de las compañías: puede fallar.
+Se ofrece con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/deed.es
+
+Hecha a partir de:
+- Antenas: OpenCelliD Project, https://opencellid.org, CC BY-SA 4.0 (junio de 2024). Modificado: agrupadas por mástil y usadas
+  para calcular dónde puede llegar la señal.
+- Pueblos: GeoNames, https://www.geonames.org, CC BY 4.0. Usados para saber dónde faltan antenas en los datos.
+- Relieve: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado en el marco de
+  COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados.
