@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -36,6 +37,17 @@ jobs:
       - run: pip install -r generador/requirements.txt
       # Al cambiar la web se aprovecha la previsión que ya hay, si es de hace poco.
       - run: python generador/publica.py "$RUNNER_TEMP/sitio" ${{ github.event_name == 'push' && '--aprovecha' || '' }}
+      # Mientras en los ajustes de Pages siga puesta la rama, GitHub publica también la web sola (sin la previsión) cada vez
+      # que cambia: se espera a que acabe, para que quede la que la lleva.
+      - if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 30); do
+            quedan=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" --jq '[.workflow_runs[] | select(.path | startswith("dynamic/pages")) | select(.status != "completed")] | length' || echo 0)
+            [ "$quedan" = 0 ] && break
+            sleep 10
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/sitio

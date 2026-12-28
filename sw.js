@@ -7,6 +7,7 @@
  * - Cuadros del mapa: si están descargados (src/offline/tiles.web.ts) o se han visto hace poco, se usan esos; si no, se
  *   piden y se guardan. De los vistos se quedan los últimos; los descargados no se borran nunca solos.
  * - Relieve: el descargado, y si no, el de internet.
+ * - Previsión del tiempo propia: la última, para verla también sin conexión. Al salir otra, se borra la de antes.
  *
  * Los nombres de los almacenes y tileKey() tienen que coincidir con src/offline/tiles.web.ts.
  */
@@ -20,8 +21,13 @@ const SAVED_CACHE = 'mendiapp-descargas-v1';
 const MAX_SEEN = 3000;
 /** Rutas, refugios y sitios de cada zona: los guarda la propia app (src/zones/files.web.ts). */
 const DATA_CACHE = 'mendiapp-datos-v1';
-const KNOWN_CACHES = [APP_CACHE, MAP_CACHE, TILE_CACHE, SAVED_CACHE, DATA_CACHE];
+/** La última previsión del tiempo (src/weather/ownForecast.ts). */
+const WEATHER_CACHE = 'mendiapp-prevision-v1';
+const KNOWN_CACHES = [APP_CACHE, MAP_CACHE, TILE_CACHE, SAVED_CACHE, DATA_CACHE, WEATHER_CACHE];
 const TIMEOUT_MS = 4000;
+const SHEET_TIMEOUT_MS = 3000;
+/** Archivos de la app con su huella en el nombre (index-92ce….js): si cambian, cambia el nombre, así que vale la copia. */
+const FIXED_NAME = /[.-][0-9a-f]{32}\.\w+$/;
 const TILE_PATH = /\/\d+\/\d+\/\d+\.\w+$/;
 
 function tileKey(url) {
@@ -71,7 +77,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin === self.location.origin) {
     if (url.pathname.includes('/datos/')) return; // De esto se encarga la app.
-    event.respondWith(networkFirst(request, APP_CACHE));
+    if (url.pathname.includes('/prevision/')) {
+      event.respondWith(url.pathname.endsWith('.json') ? forecastSheet(request) : cacheFirst(request, WEATHER_CACHE));
+      return;
+    }
+    event.respondWith(FIXED_NAME.test(url.pathname) ? cacheFirst(request, APP_CACHE) : networkFirst(request, APP_CACHE));
   } else if (url.hostname === 'tiles.openfreemap.org') {
     event.respondWith(TILE_PATH.test(url.pathname) ? tile(request) : networkFirst(request, MAP_CACHE));
   } else if (url.hostname === 's3.amazonaws.com' && url.pathname.startsWith('/elevation-tiles-prod/')) {
@@ -98,6 +108,43 @@ async function networkFirst(request, cacheName) {
   }
   const cached = await cache.match(key);
   return cached || network;
+}
+
+/** La ficha dice cuál es la última previsión: se pide siempre, y si la red no contesta vale la guardada (con una marca). */
+async function forecastSheet(request) {
+  const cache = await caches.open(WEATHER_CACHE);
+  const key = request.url.split('?')[0];
+  const network = newestSheet(request, cache, key);
+  network.catch(() => {});
+  try {
+    const first = await Promise.race([network, new Promise((resolve) => setTimeout(resolve, SHEET_TIMEOUT_MS, 'timeout'))]);
+    if (first !== 'timeout') return first;
+  } catch {
+    // Sin conexión: la guardada.
+  }
+  const cached = await cache.match(key);
+  if (!cached) return network;
+  return new Response(await cached.text(), { headers: { 'Content-Type': 'application/json', 'x-guardada': '1' } });
+}
+
+async function newestSheet(request, cache, key) {
+  const response = await fetch(request);
+  if (response.ok) {
+    const { id } = await response.clone().json();
+    for (const old of await cache.keys()) if (!old.url.includes(`/${id}/`)) await cache.delete(old);
+    await cache.put(key, response.clone());
+  }
+  return response;
+}
+
+/** Para lo que no cambia nunca: los archivos de una previsión y los de la app con huella en el nombre. */
+async function cacheFirst(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone());
+  return response;
 }
 
 async function tile(request) {

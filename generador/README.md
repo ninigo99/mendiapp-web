@@ -38,7 +38,7 @@ Baleares y el lado francés de los Pirineos (NOAA GHCNh), de 4 a 52 horas por de
 | Viento (m/s) | **1,74** | 1,89 | 1,95 | 2,09 |
 | Viento por encima de 900 m (m/s) | **2,49** | 2,59 | 2,91 | 2,98 |
 
-Acertar si llueve o no (0,1 mm en una hora; índice ETS, 1 sería perfecto): mezcla **0,209**; el mejor modelo de la tabla, 0,194.
+Acertar si llueve o no (0,1 mm en una hora; índice ETS, 1 sería perfecto): mezcla **0,209**; el mejor modelo suelto (IFS), 0,202.
 Niebla por encima de 900 m (menos de 1 km): mezcla **0,55**; la visibilidad del IFS, 0,25.
 
 Límites: los pesos se eligieron con ese mismo otoño, así que falta comprobarlo en primavera y verano (calor, tormentas).
