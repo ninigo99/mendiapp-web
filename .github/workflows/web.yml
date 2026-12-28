@@ -1,0 +1,43 @@
+# Publica la web con la previsión del tiempo recién hecha: cada tres horas y cada vez que cambia la web.
+# La previsión no se guarda en el repositorio (crecería sin parar): va directamente a la web publicada.
+name: Web y previsión del tiempo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Los modelos franceses (00, 03, 06… UTC) están listos unas 4 horas y media después de su hora.
+    - cron: '43 1,4,7,10,13,16,19,22 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: generador/requirements.txt
+      - run: pip install -r generador/requirements.txt
+      # Al cambiar la web se aprovecha la previsión que ya hay, si es de hace poco.
+      - run: python generador/publica.py "$RUNNER_TEMP/sitio" ${{ github.event_name == 'push' && '--aprovecha' || '' }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/sitio
+      - id: pages
+        uses: actions/deploy-pages@v5

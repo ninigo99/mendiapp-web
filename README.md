@@ -9,11 +9,13 @@ valoraciones (guardado solo en tu navegador). En el ordenador se ve con un panel
 Ábrela en **https://ninigo99.github.io/mendiapp-web/** (en iPhone: Safari → Compartir →
 "Añadir a pantalla de inicio" para usarla como una app y sin conexión).
 
-Este repositorio solo contiene la web ya empaquetada, generada automáticamente. Es una versión de pruebas.
+Este repositorio contiene la web ya empaquetada, generada automáticamente, y el programa que prepara la previsión del
+tiempo ([generador/](generador/), con su propia licencia libre). Es una versión de pruebas.
 
 ## Licencias y atribuciones
 
-- **Código de MendiPeak:** todos los derechos reservados. No se concede ninguna licencia sobre él.
+- **Código de MendiPeak:** todos los derechos reservados. No se concede ninguna licencia sobre él
+  (salvo la carpeta [generador/](generador/), que es GPL v2).
 - **Librerías de terceros** incluidas en la web: cada una con su licencia (MIT, BSD, Apache…),
   recogidas en [LICENCIAS-TERCEROS.txt](LICENCIAS-TERCEROS.txt).
 - **Datos de toda España, Andorra y el Pirineo francés por zonas** ([datos/v1/](datos/v1/), con su
@@ -52,7 +54,9 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
 - **Relieve y montañas del panel del sol:** Terrain Tiles (Mapzen/Tilezen, en AWS), con
   [estas fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - **Fotos:** Wikimedia Commons; cada foto muestra su autor y su licencia (solo CC0, dominio público, CC BY y CC BY-SA).
-- **Tiempo** (también las nubes y la humedad de la noche): Open-Meteo.com (CC BY 4.0).
+- **Tiempo:** previsión propia hecha con datos de Météo-France, DWD y ECMWF a través de Open-Meteo (CC BY 4.0), modificados.
+  Se publica en `prevision/` bajo CC BY 4.0; cómo se hace, en [generador/](generador/). Donde no llega, y para las nubes y
+  la humedad de la noche: Open-Meteo.com (CC BY 4.0).
 - **Luna, planetas y eclipses:** calculados con Astronomy Engine, de Don Cross (MIT); sol y crepúsculos con
   SunCalc (BSD-2).
 - **Mapa del mundo del perfil:** Natural Earth (dominio público).
