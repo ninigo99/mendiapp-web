@@ -1,4 +1,4 @@
-Cobertura móvil estimada por Mendiapp (España, Andorra y el Pirineo francés).
+Cobertura móvil estimada por MendiPeak (España, Andorra y el Pirineo francés).
 
 Es una estimación hecha con un cálculo propio, no los mapas de las compañías: puede fallar.
 Se ofrece con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0):

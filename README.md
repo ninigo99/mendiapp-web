@@ -1,6 +1,6 @@
-# Mendiapp (versión web de pruebas)
+# MendiPeak (versión web de pruebas)
 
-Versión web de **Mendiapp**: rutas de montaña en mapa de satélite, buscador de montes, pueblos y refugios con
+Versión web de **MendiPeak**: rutas de montaña en mapa de satélite, buscador de montes, pueblos y refugios con
 filtros y orden (también por valoración), fuentes, miradores, dólmenes y otros sitios en el camino, mapa del
 tiempo con 10 capas y partículas de viento, el sol (con la hora a la que llega y se va detrás de los montes), el cielo de noche (nota para ver estrellas, Luna, planetas,
 contaminación lumínica y sitios oscuros cerca), y tu perfil con estadísticas, rutas publicadas y
@@ -13,7 +13,7 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
 
 ## Licencias y atribuciones
 
-- **Código de Mendiapp:** todos los derechos reservados. No se concede ninguna licencia sobre él.
+- **Código de MendiPeak:** todos los derechos reservados. No se concede ninguna licencia sobre él.
 - **Librerías de terceros** incluidas en la web: cada una con su licencia (MIT, BSD, Apache…),
   recogidas en [LICENCIAS-TERCEROS.txt](LICENCIAS-TERCEROS.txt).
 - **Datos de toda España, Andorra y el Pirineo francés por zonas** ([datos/v1/](datos/v1/), con su
@@ -35,14 +35,14 @@ Este repositorio solo contiene la web ya empaquetada, generada automáticamente.
 - **Refugios** ([datos/refugios-ES-PV.json](datos/refugios-ES-PV.json)): guardados, libres y abiertos, base de
   datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
   [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (las altitudes que faltaban: Copernicus DEM GLO-30).
-  Los iconos de los refugios son propios de Mendiapp.
+  Los iconos de los refugios son propios de MendiPeak.
 - **Sitios de interés** ([datos/sitios-ES-PV.json](datos/sitios-ES-PV.json)): fuentes, miradores, megalitos,
   lugares históricos, ermitas, cuevas, cascadas, árboles singulares, merenderos, torres y aparcamientos junto a
   las rutas. Base de datos derivada de OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
   [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (altitudes que faltaban: Copernicus DEM GLO-30).
-  Los iconos son propios de Mendiapp.
+  Los iconos son propios de MendiPeak.
 - **Contaminación lumínica estimada** ([datos/cielo-ES-PV.json](datos/cielo-ES-PV.json)): cuadrícula de ~1 km
-  calculada por Mendiapp (ley de Walker) a partir de los habitantes de cada pueblo. Base de datos derivada de
+  calculada por MendiPeak (ley de Walker) a partir de los habitantes de cada pueblo. Base de datos derivada de
   OpenStreetMap © colaboradores de OpenStreetMap, disponible bajo la
   [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/); poblaciones aproximadas del INE, Eustat e INSEE
   donde faltaban. Es una estimación, no una medida.

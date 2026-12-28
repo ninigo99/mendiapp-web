@@ -1,6 +1,6 @@
 {
-  "name": "Mendiapp",
-  "short_name": "Mendiapp",
+  "name": "MendiPeak",
+  "short_name": "MendiPeak",
   "description": "Rutas de montaña, el tiempo y el sol. Versión de pruebas.",
   "lang": "es",
   "start_url": "./",

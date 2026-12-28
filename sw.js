@@ -1,5 +1,5 @@
 /*
- * Mendiapp, versión web: "service worker" para que la app funcione sin conexión.
+ * MendiPeak, versión web: "service worker" para que la app funcione sin conexión.
  *
  * - La app (esta web): se pide a internet y, si no hay conexión (o tarda más de 4 s),
  *   se usa la copia guardada.

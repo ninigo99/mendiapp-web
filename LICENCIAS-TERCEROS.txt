@@ -1,4 +1,4 @@
-Mendiapp: licencias de las librerías de terceros incluidas
+MendiPeak: licencias de las librerías de terceros incluidas
 ==========================================================
 
 ------------------------------------------------------------------------------
