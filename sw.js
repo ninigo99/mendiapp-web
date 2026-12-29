@@ -23,7 +23,9 @@ const MAX_SEEN = 3000;
 const DATA_CACHE = 'mendiapp-datos-v1';
 /** La última previsión del tiempo (src/weather/ownForecast.ts). */
 const WEATHER_CACHE = 'mendiapp-prevision-v1';
-const KNOWN_CACHES = [APP_CACHE, MAP_CACHE, TILE_CACHE, SAVED_CACHE, DATA_CACHE, WEATHER_CACHE];
+/** Las fotos de las salidas compartidas que ya se han visto (src/community/photos.web.ts). */
+const SHARED_CACHE = 'mendiapp-salidas-v1';
+const KNOWN_CACHES = [APP_CACHE, MAP_CACHE, TILE_CACHE, SAVED_CACHE, DATA_CACHE, WEATHER_CACHE, SHARED_CACHE];
 const TIMEOUT_MS = 4000;
 const SHEET_TIMEOUT_MS = 3000;
 /** Archivos de la app con su huella en el nombre (index-92ce….js): si cambian, cambia el nombre, así que vale la copia. */
