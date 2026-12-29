@@ -35,9 +35,10 @@ TROZO = 48
 
 HD, A25, ARPEGE = 'meteofrance_arome_france_hd', 'meteofrance_arome_france0025', 'meteofrance_arpege_europe'
 ICON, ECMWF = 'dwd_icon_eu_native', 'ecmwf_ifs'
-NOMBRES = {HD: 'AROME 1,3 km (Météo-France)', A25: 'AROME 2,5 km (Météo-France)', ARPEGE: 'ARPEGE (Météo-France)', ICON: 'ICON-EU (DWD)', ECMWF: 'IFS (ECMWF)'}
+ENS = 'ecmwf_ifs_europe_ensemble_mean'
+NOMBRES = {HD: 'AROME 1,3 km (Météo-France)', A25: 'AROME 2,5 km (Météo-France)', ARPEGE: 'ARPEGE (Météo-France)', ICON: 'ICON-EU (DWD)', ECMWF: 'IFS (ECMWF)', ENS: 'IFS, media de 51 escenarios (ECMWF)'}
 """Cada cuántas horas sale, cuánto tarda como poco y hasta dónde llega (horas)."""
-SALIDAS = {HD: (3, 3), A25: (3, 3), ARPEGE: (6, 3), ICON: (6, 2), ECMWF: (6, 5)}
+SALIDAS = {HD: (3, 3), A25: (3, 3), ARPEGE: (6, 3), ICON: (6, 2), ECMWF: (6, 5), ENS: (6, 6)}
 VIENTO = ['wind_u_component_10m', 'wind_v_component_10m', 'wind_gusts_10m']
 NECESITA = {
     HD: ['temperature_2m', 'relative_humidity_2m', 'precipitation', *VIENTO],
@@ -45,18 +46,31 @@ NECESITA = {
     ARPEGE: ['temperature_2m', 'relative_humidity_2m', 'precipitation', 'cloud_cover', 'cape', *VIENTO],
     ICON: ['temperature_2m', 'relative_humidity_2m', 'precipitation', 'cloud_cover', 'cape', 'freezing_level_height', *VIENTO],
     ECMWF: ['temperature_2m', 'dew_point_2m', 'precipitation', 'cloud_cover', 'cape', *VIENTO],
+    ENS: ['precipitation'],
 }
 """Cuánto cuenta cada modelo: donde está el francés fino (HD o A25) y donde no llega (el sur, y las últimas horas)."""
 PESOS = {
     'temp': ({HD: 0.45, ICON: 0.30, ECMWF: 0.25}, {ICON: 0.5, ARPEGE: 0.3, ECMWF: 0.2}),
     'rocio': ({HD: 0.40, ICON: 0.35, ECMWF: 0.25}, {ICON: 0.5, ARPEGE: 0.25, ECMWF: 0.25}),
     'viento': ({HD: 0.45, ICON: 0.35, ECMWF: 0.20}, {ICON: 0.65, ARPEGE: 0.2, ECMWF: 0.15}),
-    'lluvia': ({HD: 0.30, ICON: 0.20, ECMWF: 0.30, ARPEGE: 0.20}, {ICON: 0.3, ECMWF: 0.4, ARPEGE: 0.3}),
+    'lluvia': ({HD: 0.21, ICON: 0.14, ECMWF: 0.21, ARPEGE: 0.14, ENS: 0.30}, {ICON: 0.21, ECMWF: 0.28, ARPEGE: 0.21, ENS: 0.30}),
     'nube': ({A25: 0.40, ICON: 0.30, ECMWF: 0.30}, {ICON: 0.4, ECMWF: 0.4, ARPEGE: 0.2}),
     'cape': ({A25: 0.35, ICON: 0.30, ECMWF: 0.35}, {ICON: 0.4, ECMWF: 0.4, ARPEGE: 0.2}),
 }
 """Lo normal: 6,5 °C menos por kilómetro de subida; el punto de rocío, 2 °C."""
 BAJA, BAJA_ROCIO = -0.0065, -0.002
+"""
+En cimas y crestas no manda el viento de los 10 m del modelo (que ve la montaña mucho más baja y lisa), sino el del aire
+libre a esa altitud. Medido en 141 estaciones de montaña de Europa: ver README.md. `ALTURAS`: metros por encima de la
+altitud media del sitio (la del archivo «suelo») a las que se guarda; `CIMA`: cuánto cuenta el aire libre según lo que
+sobresale el terreno (la app hace la misma cuenta); `LIBRE`: lo que se acelera el viento al pasar por encima.
+"""
+ALTURAS = (400, 1200, 2400)
+NIVELES = (1000, 925, 850, 700, 600, 500)
+CIMA = (-1.8, 4.19 / 600)
+LIBRE = 1.08
+"""Probabilidad de que llueva (0,1 mm en la hora): ver `probabilidad`."""
+PROB = (-2.92, 1.85, 2.11)
 
 t_ini = time.time()
 
@@ -81,6 +95,12 @@ class Zona:
         lon, lat = np.meshgrid(self.i * DX, self.j * DY)
         self.lon, self.lat = lon.ravel(), lat.ravel()
         self.n = len(self.lon)
+
+
+def cuenta_cima(sobresale):
+    s = lambda x: 1 / (1 + np.exp(-x))
+    llano = s(CIMA[0])  # En llano y en los valles no cuenta nada.
+    return np.maximum(0, (s(CIMA[0] + CIMA[1] * np.maximum(sobresale, 0)) - llano) / (1 - llano))
 
 
 def km(lat, lon):
@@ -175,6 +195,44 @@ class Suelta:
 
     def lee(self, pasada, variable, horas):
         return self.en(self.crudo(pasada, variable, horas))
+
+
+class Escenarios(Suelta):
+    """La media de los 51 escenarios del ECMWF: las mismas filas desiguales, pero solo un recorte de Europa y sin altitudes."""
+
+    S, N, W, E = 33.005, 70.967, -11.0, 37.0
+
+    def __init__(self, zona, vecinos=4):
+        dy = 180 / (2 * 1280 + 0.5)
+        lat, lon = [], []
+        for y in range(1280):
+            fila = (1280 - y - 1) * dy + dy / 2
+            if self.S - 1e-3 <= fila <= self.N + 1e-3:
+                x = np.arange(20 + 4 * y) * 360 / (20 + 4 * y)
+                x = np.where(x >= 180, x - 360, x)
+                x = np.sort(x[(x >= self.W - 1e-3) & (x <= self.E + 1e-3)])
+                lat.append(np.full(len(x), fila))
+                lon.append(x)
+        lat, lon = np.concatenate(lat), np.concatenate(lon)
+        self.puntos = len(lat)
+        indice = np.nonzero((lat >= zona.lat.min() - 0.4) & (lat <= zona.lat.max() + 0.4) & (lon >= zona.lon.min() - 0.5) & (lon <= zona.lon.max() + 0.5))[0]
+        d, k = cKDTree(km(lat[indice], lon[indice])).query(km(zona.lat, zona.lon), k=vecinos)
+        usados, nuevo = np.unique(k, return_inverse=True)
+        self.k, self.indice = nuevo.reshape(k.shape), indice[usados]
+        p = 1 / (d + 0.5) ** 2
+        self.p = (p / p.sum(1, keepdims=True)).astype('f4')
+        self.fuera = d[:, 0] > 20
+
+    def crudo(self, pasada, variable, horas):
+        lector, _ = abre(pasada.carpeta + variable + '.om')
+        if lector.shape[-2] != self.puntos:
+            raise RuntimeError(f'La malla de los escenarios ha cambiado: {lector.shape} en vez de {self.puntos}')
+        return pasada.puntos(variable, self.indice, horas)
+
+    def en(self, a):
+        out = super().en(a)
+        out[:, self.fuera] = np.nan
+        return out
 
 
 class Fina:
@@ -329,6 +387,42 @@ def lluvia_fuerte(media, campos, pesos, fino, zona):
     return out.reshape(media.shape)
 
 
+def aire_libre(malla, pasada, horas, z):
+    """Viento (m/s) y temperatura del aire libre a cada una de las `ALTURAS` por encima de la altitud `z` de cada punto."""
+    pares = [(f'{v}_{p}hPa', p) for p in NIVELES for v in ('geopotential_height', 'temperature', 'wind_u_component', 'wind_v_component')]
+    with ThreadPoolExecutor(5) as ex:
+        d = dict(zip([n for n, _ in pares], ex.map(lambda n: malla.lee(pasada, n[0], horas), pares)))
+    h = [d[f'geopotential_height_{p}hPa'] for p in NIVELES]
+    t = [d[f'temperature_{p}hPa'] for p in NIVELES]
+    w = [np.hypot(d[f'wind_u_component_{p}hPa'], d[f'wind_v_component_{p}hPa']) for p in NIVELES]
+    viento, temperatura = [], []
+    for sube in ALTURAS:
+        a = (z + sube)[None]
+        # Por debajo del primer nivel, su viento y 6,5 °C más por kilómetro.
+        v, c = np.where(a <= h[0], w[0], w[-1]), np.where(a <= h[0], t[0] + BAJA * (a - h[0]), t[-1])
+        for k in range(len(NIVELES) - 1):
+            entre = (a > h[k]) & (a <= h[k + 1])
+            f = (a - h[k]) / np.maximum(h[k + 1] - h[k], 1)
+            v, c = np.where(entre, w[k] + (w[k + 1] - w[k]) * f, v), np.where(entre, t[k] + (t[k + 1] - t[k]) * f, c)
+        falta = ~np.isfinite(h[0] + h[-1])
+        viento.append(np.where(falta, np.nan, v).astype('f4'))
+        temperatura.append(np.where(falta, np.nan, c).astype('f4'))
+    return viento, temperatura
+
+
+def predictores(media, campos, pesos, fino):
+    """De qué depende que llueva: la lluvia de la mezcla y qué parte de los modelos la ven (con las horas de al lado)."""
+    raiz = lambda x: np.sqrt(np.clip(np.nan_to_num(x), 0, 9))
+    ven = mezcla({m: np.where(np.isfinite(v), (v >= 0.1).astype('f4'), np.nan) for m, v in campos.items() if m != ENS}, pesos, fino)
+    return raiz(tres_horas(np.nan_to_num(media))), tres_horas(np.nan_to_num(ven))
+
+
+def probabilidad(p):
+    """De 0 a 100. Los números de `PROB` salen de comparar con lo que midieron las estaciones (ver README.md)."""
+    x = PROB[0] + sum(c * v for c, v in zip(PROB[1:], p))
+    return 100 / (1 + np.exp(-x))
+
+
 def tres_horas(a):
     """La media con la hora de antes y la de después: las pendientes cambian poco a poco."""
     c = np.concatenate([a[:1], a, a[-1:]])
@@ -352,6 +446,7 @@ def campos_de(zona, pasadas, horas):
     # En el fondo de lejos basta con el europeo (y ARPEGE para la cota de 0 °C): así se baja mucho menos.
     modelos = [m for m in (ARPEGE, ICON, ECMWF) if m in mallas and m in pasadas and not (fondo and m == ARPEGE)]
     fina = Fina(zona, pasadas[HD], horas) if con_fino and HD in pasadas else None
+    escenarios = Escenarios(zona, 2 if fondo else 4) if ENS in pasadas and zona.lat.max() > Escenarios.S else None  # Canarias queda fuera.
 
     # Altitud a la que vale la temperatura de cada punto.
     z = np.full(zona.n, np.nan)
@@ -449,7 +544,14 @@ def campos_de(zona, pasadas, horas):
     k = w / np.maximum(np.hypot(u, v), 0.3)  # La fuerza, la media de las fuerzas; la dirección, la de la media de los vientos.
     out['u'], out['v'], out['subida'] = u * k * 3.6, v * k * 3.6, bw * 3600  # km/h, y km/h por kilómetro.
     out['racha'] = np.maximum(mezcla(G, PESOS['viento'], f_hd1), w) * 3.6
+    if escenarios:
+        L[ENS] = np.maximum(0, escenarios.lee(pasadas[ENS], 'precipitation', horas))
+        di(f'leído {NOMBRES[ENS]} {pasadas[ENS].bajado / 1e6:.0f} MB')
     media = mezcla(L, PESOS['lluvia'], f_hd1)
+    p = predictores(media, L, PESOS['lluvia'], f_hd1)
+    for n, v in enumerate(p):
+        out[f'_p{n}'] = v
+    out['prob'] = probabilidad(p)
     out['lluvia'] = lluvia_fuerte(np.nan_to_num(media), L, PESOS['lluvia'], f_hd1, zona)
     for dato, variable in (('nube', 'cloud_cover'), ('cape', 'cape')):
         out[dato] = mezcla({m: lee[m, variable] for m in (*modelos, *([A25] if A25 in mallas else []))}, PESOS[dato], f_25)
@@ -457,6 +559,17 @@ def campos_de(zona, pasadas, horas):
         out['cero'] = lee[ICON, 'freezing_level_height']
     else:
         out['cero'] = cota_cero(mallas[ARPEGE], pasadas[ARPEGE], horas, lee[ARPEGE, 'temperature_2m'], [850, 700, 500] if fondo else [925, 850, 700, 600, 500])
+    # El aire libre por encima del terreno: lo que se separa del viento y la temperatura de abajo llevados a esa altitud.
+    alto = ICON if ICON in modelos else ARPEGE
+    antes = pasadas[alto].bajado
+    viento, temperatura = aire_libre(mallas[alto], pasadas[alto], horas, z)
+    for n, sube in enumerate(ALTURAS):
+        out[f'alto_v{n}'] = (LIBRE * viento[n] - w) * 3.6
+        out[f'alto_t{n}'] = temperatura[n] - (out['temp'] + b * sube)
+    # Para las versiones de la app que aún no leen «alto»: que su cuenta (2 · subida · kilómetros) dé lo mismo a 700 m.
+    a, c = (out[f'alto_v{n}'] for n in (0, 1))
+    out['subida'] = np.where(np.isfinite(a), cuenta_cima(700) * (a + (c - a) * 300 / 800) / 1.4, out['subida'])
+    di(f'aire libre: {NOMBRES[alto]} {(pasadas[alto].bajado - antes) / 1e6:.0f} MB')
     # Donde una hora no tenga dato (la primera de una pasada recién salida), el de la siguiente.
     for dato, a in out.items():
         if a.ndim == 2:
@@ -495,6 +608,8 @@ ARCHIVOS = {
     'nube': [('nube', lambda a: np.clip(a, 0, 100) / 4)],
     'cape': [('cape', lambda a: np.sqrt(np.where(a < 100, 0, np.minimum(a, 9000))) / 1.5)],
     'cero': [('cero', lambda a: np.clip(a, 0, 6000) / 40)],
+    'prob': [('prob', lambda a: np.clip(a, 0, 100) / 5)],
+    'alto': [(f'alto_v{n}', lambda a: np.clip(a, -100, 200) / 3) for n in range(len(ALTURAS))] + [(f'alto_t{n}', lambda a: np.clip(a, -20, 20) / 0.5) for n in range(len(ALTURAS))],
 }
 
 
@@ -542,7 +657,7 @@ def main():
     for m, (cada, retraso) in SALIDAS.items():
         if m in arg.sin.split(','):
             continue
-        p = ultima_pasada(m, ahora, cada, 0 if arg.ahora else retraso, NECESITA[m])
+        p = ultima_pasada(m, ahora, cada, 0 if arg.ahora else retraso, NECESITA[m], 6)
         if p:
             pasadas[m] = p
         di(NOMBRES[m], p.salida.strftime('%d/%m %H UTC') if p else 'NO DISPONIBLE')
@@ -601,6 +716,7 @@ def main():
         'horas': HORAS,
         'modelos': [{'nombre': NOMBRES[m], 'salida': p.salida.strftime('%Y-%m-%dT%H:%MZ')} for m, p in pasadas.items()],
         'mallas': mallas,
+        'archivos': list(ARCHIVOS),
         'fuentes': 'Météo-France, DWD y ECMWF, a través de Open-Meteo (CC BY 4.0); datos mezclados y corregidos por MendiPeak',
     }
     with open(os.path.join(arg.salida, 'ultima.json'), 'w') as f:

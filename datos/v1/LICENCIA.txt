@@ -7,3 +7,7 @@ Preparada por MendiPeak el 2026-12-27 (selección, subidas a cimas uniendo camin
 
 Altitudes: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado en el
 marco de COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados.
+
+Cielo de noche (valores «sky»): cálculo propio con la luz nocturna medida por satélite (VIIRS), del archivo «Light Every
+Night» del Banco Mundial, con datos de la NOAA y la Universidad de Michigan (CC BY 4.0), ajustado con medidas de GLOBE at
+Night, NOIRLab (CC BY 4.0).
